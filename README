@@ -1,0 +1,30 @@
+Nelegat de probleme, dar pe local si cu README-ul pus si cu Coding Style-ul fara probleme mi se scad acele puncte...
+
+Problema 1
+Voiam sa fac initial cu codul de la BFS din laborator, dar am vazut ca merge si fara(pentru ca doar se verifica daca am avea acelasi output ca un BFS aplicat), n-am inteles totusi de ce se impune ca sa avem maximum 10^6 muchii, cand fiecare solutie aflata ne da N-1 muchii(explic mai jos in cod de ce am precizat asta).
+Citim N(numarul de noduri) si un vector de distante v, alaturi de parcurgerea lui "v" am facut un vector de verificare(fiind de frecventa) ca fiecare nod sa aiba o legatura, adica sa nu avem mai multe grafuri separate(mai explicit, daca primim distantele 0 1 1 2 3 5 6, 5 si 6 o sa faca un graf separat, pentru ca nu exista 4 care sa lege intreg graful).
+Se fac urmatoarele verificari:
+-avem oare in parcurgere doi v care sunt egali cu 0? Stim ca v1 e garantat sa fie 0, deci daca am mai avea inca unul, ar insemna ca sunt doua surse, deci n-am putea sa incepem parcurgerea din ambele, prin urmare ar trebui sa afisam -1 si sa terminam programul;
+-avem doua(sau mai multe) grafuri separate? daca in vectorul de verificare de mai devreme gasim valoarea 0 inseamna ca avem un gol in graf, deci afisam, din nou, -1;
+-inca un if de restrictii, dar care este la final(si inutil pentru implementarea asta) este cand verificam daca avem un numar maxim de 10^6 muchii, dar cum am zis la inceput, mereu avem N-1, adica un maxim de 10^5 - 1 muchii, deci n-o sa afiseze niciodata -1;
+Cautam intr-o variabila care ar fi "muchia finala", adica distanta maxima din v.
+Ne facem un fel de matrice in care pastram pe prima dimensiune nodul din care pleaca muchia, adica ne uitam in vectorul de distante si-l punem acolo, si pe cealalta dimensiune incrementam un i, adica nodul in care pleaca muchia.
+Parcurgem iar nodurile din care pleaca muchiile si mereu cand gasim o muchie, pastram intr-un vector capatul din stanga al muchiei(capat_st -> nod, adica daca avem 0 1 1 2, sa zicem ca acum verificam grad_nod[1], deci am pune in capat_st intai 2, care e indexul al doilea element din vectorul de distante, dupa 3, care e al 3 lea index), si intr-un alt vector pastram nodul precedent din care a plecat(adica grad_nod[i-1]).
+In final afisam numarul de muchii obtinute, dupa aceea fiecare pereche de noduri care formeaza o muchie.
+Drept complexitate, spatial, pastram maximum un vector de N+1 valori deci aici ar veni O(N), iar temporal avem doar cate un for de fiecare data, cel mai lung fiind de la 1 la N, deci, din nou, O(N).
+
+Problema 2
+Citim N(numarul de linii), M(numarul de coloane din suprafata) si K(diferenta maxima dintre valorile suprafetei).
+Aici vreau sa spun ca n-am folosit deloc include<vector>, si am initializat toate matricile/vectorii static, pentru ca altfel imi dadeau la jumatate din teste time-out.
+Ne facem o matrice de NxM, un queue pentru a face parcurgeri BFS si un pair, pentru a vedea in ce casuta ne aflam(x-ul si y-ul, adica pozitia coordonatelor).
+Ca sa obtinem aria cea mai optima, trebuie sa facem cate o parcurgere BFS din fiecare pozitie posibila din suprafata NxM data(nu inteleg ce conditie am ratat ca imi da un result diferit pentru ultimul test).
+Initializam un vector de visited pentru fiecare BFS, alta optimizare aici e ca in loc de matrice, am pus totul intr-un vector de NxM valori.
+Initial pentru o parcurgere avem aria 1(dam un ++ cand incepem BFS-ul si suntem in prima casuta), dupa care facem mai multe verificari:
+-putem sa mergem in jos? daca ne mutam in noua casuta, vedem ce minim si maxim avem si daca ne incadram in K-ul pe care il detinem, in caz pozitiv, o sa actualizam maximul si minimul pe care il avem, casuta devine vizitata, aria inseamna ca vom putea sa o extindem cu 1, si putem sa facem inca o parcurgere din noua casuta mai departe;
+-nu cred ca are rost sa zic si pentru celelalte 3 directii, practic e acelasi if, doar ca in functie de directia in care cautam o noua casuta.
+Dupa ce terminam cu parcurgerea, verificam, noua arie este sau nu mai mare decat cea precedenta, daca da salvam noua suprafata intr-o variabila de "arie_optima", dupa care trecem la urmatoarea parcurgere, daca mai avem si altele.
+In final, doar trebuie sa afisam aria cea mai mare de casute.
+Din punctul de vedere al complexitatii, spatial cel mai mult pastram matricea matr[N][M], deci ar fi O(N*M) si temporal, cred ca e acelasi lucru, maximum trecem prin doua for-uri imbricate, deci din nou avem O(N*M)
+
+Problema 3
+Nu a fost abordata.
